@@ -6,312 +6,19 @@
   <meta name="theme-color" content="#120f16">
   <meta name="description" content="Halftime Football brings Canadian football into focus, one story at a time.">
   <title>Halftime Football | The Game. Our Stories.</title>
-  <style>
-    @font-face {
-      font-family: Inter;
-      src: url("./assets/inter-latin.woff2") format("woff2");
-      font-style: normal;
-      font-weight: 400 900;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: Inter;
-      src: url("./assets/inter-black-italic.woff2") format("woff2");
-      font-style: italic;
-      font-weight: 900;
-      font-display: swap;
-    }
-
-    :root {
-      --ink: #120f16;
-      --card: #201d25;
-      --paper: #fff;
-      --accent: #c1ff72;
-      --muted: #e3e0e6;
-      --gutter: 18px;
-      color: var(--paper);
-      background: var(--ink);
-      font-family: Inter, system-ui, sans-serif;
-      font-synthesis: none;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    body, h1, h2, h3, p, figure { margin: 0; }
-    img { display: block; max-width: 100%; }
-    a { color: inherit; text-decoration: none; }
-    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-    .wrap { width: min(100% - var(--gutter) * 2, 1280px); margin-inline: auto; }
-
-    .masthead {
-      padding: 10px 0 18px;
-      background: linear-gradient(#343138, var(--ink) 45px);
-    }
-
-    .masthead-inner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 19px;
-      font-weight: 800;
-      line-height: 1;
-    }
-
-    .brand-mark {
-      flex: 0 0 auto;
-      width: 70px;
-      height: 52px;
-      object-fit: cover;
-      mix-blend-mode: lighten;
-    }
-
-    .main-nav {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .main-nav a {
-      display: block;
-      padding: 8px 0 10px;
-      border-bottom: 2px solid transparent;
-    }
-
-    .main-nav a:hover, .main-nav a[aria-current="page"] { color: var(--accent); }
-    .main-nav a[aria-current="page"] { border-color: currentColor; }
-
-    .hero { padding-block: 28px; }
-
-    .hero-inner {
-      display: grid;
-      align-items: center;
-      gap: 32px;
-    }
-
-    .hero-copy {
-      display: grid;
-      justify-items: start;
-      gap: 18px;
-      min-width: 0;
-    }
-
-    .eyebrow {
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: .06em;
-    }
-
-    .hero h1 {
-      font-size: clamp(36px, 11.71vw, 46px);
-      font-style: italic;
-      font-weight: 900;
-      line-height: .98;
-      letter-spacing: -.055em;
-    }
-
-    .hero h1 span { display: block; }
-
-    .hero-intro {
-      max-width: 34rem;
-      font-size: 17px;
-      line-height: 1.48;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      width: fit-content;
-      background: var(--accent);
-      color: var(--ink);
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1.15;
-      white-space: nowrap;
-    }
-
-    .button:hover { background: #d7ffa5; }
-    .button:focus-visible { outline-color: var(--paper); }
-    .hero-button { padding: 13px 20px; border-radius: 3px; }
-
-    .hero-photos {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .hero-photos img {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-    }
-
-    .latest {
-      background: var(--paper);
-      color: var(--ink);
-      padding-block: 28px 36px;
-    }
-
-    .latest-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .latest h2 {
-      font-size: clamp(24px, 6.87vw, 27px);
-      font-style: italic;
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -.04em;
-    }
-
-    .archive-button {
-      padding: 8px 10px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .archive-button:focus-visible { outline-color: var(--ink); }
-    .external-arrow { display: inline-block; transform: rotate(-45deg); }
-
-    .stories-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      align-items: start;
-      gap: 12px;
-    }
-
-    .story {
-      background: var(--card);
-      color: var(--paper);
-    }
-
-    .story-link { display: block; }
-    .story-link:focus-visible { outline-color: var(--ink); }
-
-    .story-cover {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 3 / 2;
-      object-fit: cover;
-    }
-
-    .story-copy {
-      display: grid;
-      justify-items: start;
-      gap: 10px;
-      padding: 16px 13px;
-    }
-
-    .story-label {
-      background: var(--accent);
-      color: var(--ink);
-      padding: 4px 8px;
-      font-size: 10px;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .story h3 {
-      font-size: 24px;
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -.02em;
-    }
-
-    .story-summary {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.45;
-    }
-
-    .story-action {
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 800;
-      line-height: 1.22;
-    }
-
-    .story-link:hover .story-action { text-decoration: underline; text-underline-offset: .2em; }
-
-    .footer {
-      padding-block: 24px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-    .footer a { color: var(--accent); }
-    .footer a:hover { text-decoration: underline; }
-
-    @media (min-width: 810px) {
-      :root { --gutter: 24px; }
-      .masthead { padding-block: 24px; background: var(--ink); }
-      .masthead-inner { flex-direction: row; gap: 24px; }
-      .hero { padding-block: 36px; }
-      .hero h1 { font-size: 62px; }
-      .hero-intro { font-size: 18px; }
-      .hero-photos img { aspect-ratio: 4 / 3; }
-      .latest { padding-block: 32px; }
-      .latest h2 { font-size: 36px; }
-      .stories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .story-copy { padding-inline: 16px; }
-    }
-
-    @media (min-width: 1440px) {
-      :root { --gutter: 32px; }
-      .masthead { padding-block: 16px; }
-      .masthead-inner { gap: 36px; }
-      .main-nav { gap: 26px; }
-      .hero { padding-block: 46px 28px; }
-      .hero-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .hero h1 { font-size: 72px; }
-      .hero-photos img { aspect-ratio: 4 / 5; }
-      .latest { padding-block: 36px 40px; }
-      .latest h2 { font-size: 42px; }
-      .stories-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-      .story-cover { aspect-ratio: auto; }
-      .story h3 { font-size: 22px; }
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      html { scroll-behavior: smooth; }
-    }
-  </style>
+  <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
   <header class="masthead">
     <div class="wrap masthead-inner">
-      <a class="brand" href="./" aria-label="Halftime Football home">
-        <img class="brand-mark" src="./assets/ht-logo.png" alt="" width="70" height="52">
+      <a class="brand" href="/" aria-label="Halftime Football home">
+        <img class="brand-mark" src="/assets/ht-logo.png" alt="" width="70" height="52">
         <span>HALFTIME<br>FOOTBALL</span>
       </a>
       <nav class="main-nav" aria-label="Main">
-        <a href="./" aria-current="page">Home</a>
-        <a href="https://beloved-teacher-529406.framer.app/stories">Stories</a>
-        <a href="https://beloved-teacher-529406.framer.app/about">About</a>
+        <a href="/" aria-current="page">Home</a>
+        <a href="/stories">Stories</a>
+        <a href="/about">About</a>
       </nav>
     </div>
   </header>
@@ -326,8 +33,8 @@
           <a class="button hero-button" href="#latest-stories">READ LATEST STORIES <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="hero-photos" aria-label="Canadian football photography">
-          <img src="./assets/hero-pitch.jpg" alt="A footballer on the pitch" width="683" height="1024" decoding="async">
-          <img src="./assets/hero-match.jpg" alt="Canadian players on the field during a match" width="819" height="1024" decoding="async">
+          <img src="/assets/hero-pitch.jpg" alt="A footballer on the pitch" width="683" height="1024" decoding="async">
+          <img src="/assets/hero-match.jpg" alt="Canadian players on the field during a match" width="819" height="1024" decoding="async">
         </figure>
       </div>
     </section>
@@ -336,13 +43,13 @@
       <div class="wrap">
         <header class="latest-header">
           <h2 id="latest-title">LATEST STORIES</h2>
-          <a class="button archive-button" href="https://beloved-teacher-529406.framer.app/stories">ALL STORIES <span class="external-arrow" aria-hidden="true">→</span></a>
+          <a class="button archive-button" href="/stories">ALL STORIES <span class="external-arrow" aria-hidden="true">→</span></a>
         </header>
 
         <div class="stories-grid">
           <article class="story">
-            <a class="story-link" href="https://beloved-teacher-529406.framer.app/stories/cf-montreal-an-uncertain-future" aria-labelledby="cf-montreal-title">
-              <img class="story-cover" src="./assets/cf-montreal.jpg" alt="A CF Montréal player looking down" width="1365" height="2048" loading="lazy" decoding="async">
+            <a class="story-link" href="/stories/cf-montreal-an-uncertain-future" aria-labelledby="cf-montreal-title">
+              <img class="story-cover" src="/assets/cf-montreal.jpg" alt="A CF Montréal player looking down" width="1365" height="2048" loading="lazy" decoding="async">
               <div class="story-copy">
                 <span class="story-label">HALFTIME / STORY</span>
                 <h3 id="cf-montreal-title">CF Montréal: An uncertain future</h3>
@@ -353,8 +60,8 @@
           </article>
 
           <article class="story">
-            <a class="story-link" href="https://beloved-teacher-529406.framer.app/stories/forge-fc-forever-first" aria-labelledby="forge-title">
-              <img class="story-cover" src="./assets/forge-fc.jpg" alt="Forge FC celebrating their Canadian Championship victory" width="1024" height="683" loading="lazy" decoding="async">
+            <a class="story-link" href="/stories/forge-fc-forever-first" aria-labelledby="forge-title">
+              <img class="story-cover" src="/assets/forge-fc.jpg" alt="Forge FC celebrating their Canadian Championship victory" width="1024" height="683" loading="lazy" decoding="async">
               <div class="story-copy">
                 <span class="story-label">HALFTIME / STORY</span>
                 <h3 id="forge-title">Forever First: Forge FC make Canadian football history</h3>
@@ -365,8 +72,8 @@
           </article>
 
           <article class="story">
-            <a class="story-link" href="https://beloved-teacher-529406.framer.app/stories/saint-laurent-defending-the-crown" aria-labelledby="saint-laurent-title">
-              <img class="story-cover" src="./assets/saint-laurent.png" alt="Saint-Laurent celebrating the 2025 OFF SZN tournament title" width="819" height="1024" loading="lazy" decoding="async">
+            <a class="story-link" href="/stories/saint-laurent-defending-the-crown" aria-labelledby="saint-laurent-title">
+              <img class="story-cover" src="/assets/saint-laurent.png" alt="Saint-Laurent celebrating the 2025 OFF SZN tournament title" width="819" height="1024" loading="lazy" decoding="async">
               <div class="story-copy">
                 <span class="story-label">HALFTIME / STORY</span>
                 <h3 id="saint-laurent-title">Saint-Laurent: Defending the crown</h3>
@@ -377,8 +84,8 @@
           </article>
 
           <article class="story">
-            <a class="story-link" href="https://beloved-teacher-529406.framer.app/stories/off-szn-tournament-2026" aria-labelledby="off-szn-title">
-              <img class="story-cover" src="./assets/off-szn.png" alt="OFF SZN tournament poster" width="819" height="1024" loading="lazy" decoding="async">
+            <a class="story-link" href="/stories/off-szn-tournament-2026" aria-labelledby="off-szn-title">
+              <img class="story-cover" src="/assets/off-szn.png" alt="OFF SZN tournament poster" width="819" height="1024" loading="lazy" decoding="async">
               <div class="story-copy">
                 <span class="story-label">HALFTIME / STORY</span>
                 <h3 id="off-szn-title">OFF SZN: The show returns to Montréal</h3>
